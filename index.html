@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUpoint — Website prototype</title>
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+:root{--bg:#fff;--soft:#f6f6f6;--ph:#e9e9e9;--ph2:#cfcfcf;--mid:#9a9a9a;--tx:#1e1e1e;--tx2:#6b6b6b;--line:#d6d6d6;--pad:40px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+h2{font-size:40px;font-weight:500;letter-spacing:-.02em;margin-top:12px}
+section{padding:120px var(--pad)}
+.ph{background:var(--ph);display:grid;place-items:center;color:var(--tx2);font-size:12px;font-weight:500;text-align:center}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+.chip.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.btn{display:inline-block;background:var(--tx);color:#fff;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:500;text-decoration:none}
+.wfnote{position:fixed;left:16px;bottom:16px;z-index:50;background:#fff7c7;padding:10px 14px;font-size:12px;max-width:300px;line-height:1.4}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--pad);transition:background .3s}
+header.solid{background:#fff;border-bottom:1px solid var(--line)}
+.logo{width:132px;height:40px}
+nav.main{display:flex;gap:32px;background:#fff;padding:16px 24px}
+nav.main a{font-size:15px;font-weight:500;text-decoration:none}
+.lang{justify-self:end;display:flex;gap:12px;font-size:15px;font-weight:500}.lang span{color:var(--tx2)}
+
+/* hero */
+.hero{height:100vh;position:relative;padding:0;background:var(--ph);cursor:pointer}
+.hero .copy{position:absolute;left:var(--pad);top:170px;cursor:auto}
+.hero h1{font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.02em}
+.hero .ctas{display:flex;gap:24px;align-items:center;margin-top:28px;font-size:15px;font-weight:500}
+.hero .vlabel{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:14px;font-weight:500;color:var(--tx2)}
+
+/* clock */
+.clock{position:fixed;right:var(--pad);bottom:32px;z-index:30;width:120px;height:120px;border-radius:50%;background:#fff;border:1.5px solid var(--tx);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;transition:width .6s var(--ease),height .6s var(--ease)}
+.clock .rings{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .3s}
+.clock.open{width:440px;height:440px}
+.clock.open .rings{opacity:1;transition-delay:.25s}
+.clock.open .mini{opacity:0}
+.rings .seg{position:absolute;inset:60px;border-radius:50%;background:conic-gradient(from -12deg,var(--tx) 0 52deg,transparent 52deg 54deg,var(--ph) 54deg 106deg,transparent 0 108deg,var(--ph) 0 160deg,transparent 0 162deg,var(--ph) 0 214deg,transparent 0 216deg,var(--ph) 0 268deg,transparent 0);-webkit-mask:radial-gradient(circle,transparent 46%,#000 46.5%);mask:radial-gradient(circle,transparent 46%,#000 46.5%)}
+.rings .c{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:500}
+.rings .c small{display:block;font-size:12px;color:var(--tx2);font-weight:400}
+.rings .lbl{position:absolute;font-size:12px;font-weight:500;color:var(--tx2)}
+
+/* featured work */
+.fw-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.feat{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.hl{display:grid;grid-template-rows:auto auto;gap:20px}
+.hl .ph{height:480px;transition:opacity .3s}
+.hl .meta{display:flex;justify-content:space-between;gap:24px}
+.hl h3{font-size:32px;font-weight:500;letter-spacing:-.02em}
+.hl dl{display:grid;grid-template-columns:auto auto;gap:6px 24px;font-size:14px}
+.hl dt{color:var(--tx2)}
+.others{display:grid;grid-template-rows:repeat(3,1fr);gap:24px}
+.card{display:grid;grid-template-columns:180px 1fr;gap:16px;text-align:left;align-items:start;padding:0;border:1px solid transparent}
+.card .ph{height:150px}
+.card b{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
+.card span{font-size:13px;color:var(--tx2)}
+.card:hover .ph{background:var(--ph2)}
+.more{margin-top:40px;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.all{display:none;margin-top:56px;border-top:1px solid var(--line);padding-top:40px}
+.all.show{display:block}
+.all-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:16px;flex-wrap:wrap}
+.filters,.view{display:flex;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+.item{text-decoration:none}
+.grid .item .ph{height:200px;margin-bottom:12px}
+.grid .item b{display:block;font-size:15px;font-weight:500}
+.grid .item span{font-size:13px;color:var(--tx2)}
+.list .item{display:grid;grid-template-columns:60px 1fr 1fr 120px 40px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.list .item .ph{display:none}
+.list .item b{font-size:17px;font-weight:500}
+.list .item span{font-size:14px;color:var(--tx2)}
+.list .num{font-size:13px;color:var(--tx2)}
+.grid .num,.grid .yr,.grid .go{display:none}
+.list .go{text-align:right}
+
+/* services: sticky scroll */
+.svc{padding:0;background:var(--soft)}
+.svc-track{height:420vh;position:relative}
+.svc-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:56px;padding:0 var(--pad);overflow:hidden}
+.svc-tag{position:absolute;top:96px;left:var(--pad)}
+.disc{--a:0deg;--prev:0deg;--s:.3;width:min(56vh,520px);aspect-ratio:1;border-radius:50%;position:relative;transform:scale(var(--s));transition:transform .15s linear;
+  background:conic-gradient(var(--mid) 0 var(--prev),var(--tx) var(--prev) var(--a),var(--ph) var(--a) 360deg)}
+.disc::after{content:attr(data-n);position:absolute;inset:36%;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px;font-weight:500}
+.cring{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .3s}
+.cring svg{width:46%}
+.panel{transition:opacity .35s,transform .35s var(--ease)}
+.panel.hide{opacity:0;transform:translateY(16px)}
+.left{justify-self:end;max-width:420px;text-align:right}
+.left h3{font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.left p{margin-top:16px;font-size:16px;line-height:24px;color:var(--tx2)}
+.right{max-width:360px;font-size:15px;line-height:26px}
+.right .tag{margin-bottom:8px}
+.right a{display:inline-block;margin-top:16px;font-weight:500}
+.steps{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:grid;gap:10px;font-size:13px;color:var(--tx2)}
+.steps button{text-align:right}.steps .on{color:var(--tx);font-weight:600}
+.intro{position:absolute;left:50%;top:calc(50% + min(28vh,260px)*.3 + 40px);transform:translateX(-50%);text-align:center;max-width:560px;transition:opacity .3s}
+.intro h3{font-size:44px;font-weight:500;letter-spacing:-.02em}
+.intro p{margin-top:12px;color:var(--tx2);font-size:17px;line-height:26px}
+
+/* team etc */
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:48px}
+.team .ph{height:240px;margin-bottom:10px}
+.team b{display:block;font-size:15px;font-weight:500}.team span{font-size:13px;color:var(--tx2)}
+.careers{display:grid;grid-template-columns:440px 1fr;gap:80px;background:var(--soft)}
+.job{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}.job b{font-size:20px;font-weight:500;display:block}.job span{font-size:14px;color:var(--tx2)}
+.contact{display:grid;grid-template-columns:1fr 520px;gap:80px}
+.f{display:grid;gap:6px;margin-top:16px;font-size:13px;font-weight:500}.f i{display:block;border:1px solid var(--line);height:56px}.f i.tall{height:140px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.off h4{font-size:18px;font-weight:500;margin-top:14px}.off p{font-size:14px;color:var(--tx2);line-height:22px}
+footer{background:var(--tx);color:#fff;padding:64px var(--pad);display:flex;justify-content:space-between;font-size:14px;line-height:24px}
+footer .tag{color:#999}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo ph">AUpoint logo</div>
+  <nav class="main"><a href="#work">projects</a><a href="#services">services</a><a href="#studio">studio</a><a href="#careers">careers</a><a href="#contact">contact</a></nav>
+  <div class="lang">EN <span>ES</span> <span>FR</span></div>
+</header>
+
+<section class="hero" id="top" title="Click to pause / play">
+  <div class="copy">
+    <h1>Architecture and territory,<br>shaped by context.</h1>
+    <div class="ctas"><a class="btn" href="#work">View projects →</a><a href="#contact" style="text-decoration:none">Start a project →</a></div>
+  </div>
+  <div class="vlabel" id="vlabel">Full-screen video · click to pause</div>
+</section>
+
+<button class="clock" id="clock" aria-expanded="false" aria-label="Offices and local time">
+  <span class="mini">QUÉBEC<br>17:25</span>
+  <span class="rings" aria-hidden="true">
+    <span class="seg"></span>
+    <span class="c"><span>Québec<small>17:25 · EST</small><small style="margin-top:8px;text-decoration:underline">Latest: CPE La Bougeotte</small></span></span>
+    <span class="lbl" style="left:205px;top:30px;color:#1e1e1e">01 Québec</span>
+    <span class="lbl" style="right:20px;top:150px">02 Montréal</span>
+    <span class="lbl" style="right:24px;bottom:110px">03 Vallée-Jonction</span>
+    <span class="lbl" style="left:190px;bottom:22px">04 Bogotá</span>
+    <span class="lbl" style="left:20px;bottom:120px">05 San Salvador</span>
+  </span>
+</button>
+
+<!-- FEATURED WORK -->
+<section id="work">
+  <div class="fw-head">
+    <h2>Selected projects</h2>
+  </div>
+  <div class="feat">
+    <article class="hl" id="hl">
+      <div class="ph" id="hlImg">Project gallery</div>
+      <div class="meta">
+        <div><h3 id="hlName">Avenue Plante</h3><a href="#" style="display:inline-block;margin-top:10px;font-weight:500">View project →</a></div>
+        <dl id="hlDl"></dl>
+      </div>
+    </article>
+    <div class="others" id="others"></div>
+  </div>
+  <button class="more" id="moreBtn" aria-expanded="false">View all 23 projects ↓</button>
+
+  <div class="all" id="all">
+    <div class="all-head">
+      <div class="filters"><button class="chip on">All</button><button class="chip">Architecture</button><button class="chip">Territory</button><button class="chip">Canada</button><button class="chip">Colombia</button><button class="chip">El Salvador</button></div>
+      <div class="view"><button class="chip on" data-v="grid">Grid</button><button class="chip" data-v="list">List</button></div>
+    </div>
+    <div class="grid" id="allItems"></div>
+  </div>
+</section>
+
+<!-- SERVICES (sticky scroll) -->
+<section class="svc" id="services">
+  <div class="svc-track" id="track">
+    <div class="svc-stage">
+            <div class="left panel hide" id="pL"><h3 id="sTitle"></h3><p id="sLead"></p></div>
+      <div class="disc" id="disc" data-n="">
+        <div class="cring" id="cring"><svg viewBox="0 0 100 100"><path d="M73.3 26.7A33 33 0 1 0 73.3 73.3" fill="none" stroke="#1e1e1e" stroke-width="9"/><circle cx="50" cy="50" r="7" fill="#1e1e1e"/></svg></div>
+      </div>
+      <div class="right panel hide" id="pR"><div id="sList"></div><a href="#work">Related projects →</a></div>
+      <div class="intro" id="intro"><h3>What we do</h3><p>Founded in 2014, AUpoint offers integrated services in architecture, strategic planning and territorial development, for public and private clients in Quebec and abroad.</p><p style="margin-top:20px;font-size:14px">Scroll ↓</p></div>
+      <div class="steps" id="steps"><button data-i="0">01</button><button data-i="1">02</button><button data-i="2">03</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <h2>The team</h2>
+  <p style="margin-top:12px;color:var(--tx2);font-size:18px;max-width:720px;line-height:28px">Architects, urban planners, interior designers, landscape architects and specialists in geography, economics, tourism and real estate.</p>
+  <div class="team" id="team"></div>
+</section>
+
+<section class="careers" id="careers">
+  <div><h2>Join the team</h2><p style="margin-top:12px;color:var(--tx2)">We are always looking for talent. Send your CV to info@aupoint.ca</p></div>
+  <div>
+    <div class="job"><div><b>Architectural technologist (junior / intermediate)</b><span>Québec · Montréal · Vallée-Jonction</span></div><a href="#">Apply →</a></div>
+    <div class="job"><div><b>Architect-in-training</b><span>Location to be confirmed</span></div><a href="#">Apply →</a></div>
+    <div class="job"><div><b>Spontaneous application</b><span>Any office</span></div><a href="#">Apply →</a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Start a project</h2>
+    <div class="two"><label class="f">Name *<i></i></label><label class="f">Email *<i></i></label></div>
+    <label class="f">Country of the project (Canada · Colombia · El Salvador)<i></i></label>
+    <label class="f">Project type<i></i></label>
+    <label class="f">Details *<i class="tall"></i></label>
+    <a class="btn" href="#" style="margin-top:20px">Send →</a>
+  </div>
+  <div class="off" style="padding-top:88px">
+    <h4 style="margin-top:0">Québec, Canada</h4><p>200-295, boul. Charest Est (Édifice La Fabrique)<br>Québec (QC) G1K 3H1 · 418-908-1402</p>
+    <h4>Montréal, Canada</h4><p>109-2727, rue Saint-Patrick<br>Montréal (QC) H3K 0A8 · 514-475-2909</p>
+    <h4>Vallée-Jonction, Canada</h4><p>268, rue d’Assise<br>Vallée-Jonction (QC) G0S 3J0 · 418-209-8619</p>
+    <h4>Colombia</h4><p>Office details to be confirmed</p>
+    <h4>El Salvador</h4><p>Office details to be confirmed</p>
+    <h4 style="margin-top:24px">info@aupoint.ca</h4>
+  </div>
+</section>
+
+<footer>
+  <div><b style="font-size:28px">AUPOINT</b><br><span style="color:#bbb">architecture + territoire</span></div>
+  <div>Projects<br>Services<br>Studio<br>Careers<br>Contact</div>
+  <div>Québec · Montréal · Vallée-Jonction<br>Colombia · El Salvador</div>
+  <div>Instagram<br>LinkedIn<br>Facebook</div>
+  <div>Privacy policy<br>© 2026 AUpoint<br>EN · ES · FR</div>
+</footer>
+
+<script>
+// ---------- data (sitio actual de AUpoint) ----------
+const projects=[
+ ['Avenue Plante','Architecture','Residential','Québec','2024'],
+ ['CPE La Bougeotte','Architecture','Early childhood','Montcalm, Québec','—'],
+ ['Ministère des Affaires municipales et de l’Habitation','Architecture','Institutional','Chicoutimi','—'],
+ ['Concours Littoral Est','—','—','—','—'],
+ ['Camp 16','—','—','—','—'],['Garderie Esprit de Famille','Architecture','Early childhood','—','—'],
+ ['CPE Les Petits Fripons','Architecture','Early childhood','—','—'],['CPE La Volière','Architecture','Early childhood','—','—'],
+ ['École La Mennais','Architecture','Education','—','—'],['Politique de la famille et des aînés — Sainte-Christine-d’Auvergne','Territory','Planning','—','—'],
+ ['Lab-École Maskinongé','Architecture','Education','—','—'],['École Samuel-De Champlain','Architecture','Education','—','—'],
+ ['Heima','—','—','—','—'],['École Charles-Bruneau','Architecture','Education','—','—'],['Lac-Saint-Joseph','—','—','—','—'],
+ ...Array.from({length:8},()=>['Project name','—','—','—','—'])
+];
+// ---------- featured: 4, one highlighted ----------
+let featured=[0,1,2,8], hi=0;
+const dl=p=>`<dt>Category</dt><dd>${p[1]}</dd><dt>Type</dt><dd>${p[2]}</dd><dt>Location</dt><dd>${p[3]}</dd><dt>Year</dt><dd>${p[4]}</dd>`;
+function renderFeat(){
+  const p=projects[featured[hi]];
+  const img=document.getElementById('hlImg'); img.style.opacity=0; setTimeout(()=>img.style.opacity=1,120);
+  document.getElementById('hlName').textContent=p[0];
+    document.getElementById('hlDl').innerHTML=dl(p);
+  document.getElementById('others').innerHTML=featured.map((idx,i)=>i===hi?'':`<button class="card" data-i="${i}"><div class="ph">Photo</div><div><b>${projects[idx][0]}</b><span>${projects[idx][2]} · ${projects[idx][3]}</span></div></button>`).join('');
+  document.querySelectorAll('#others .card').forEach(c=>c.onclick=()=>{hi=+c.dataset.i;renderFeat();});
+}
+renderFeat();
+// ---------- view all: grid / list ----------
+const allEl=document.getElementById('allItems');
+allEl.innerHTML=projects.map((p,i)=>`<a class="item" href="#"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="ph">Photo</div><b>${p[0]}</b><span>${p[1]} · ${p[2]} · ${p[3]}</span><span class="yr">${p[4]}</span><span class="go">→</span></a>`).join('');
+const more=document.getElementById('moreBtn'), all=document.getElementById('all');
+more.onclick=()=>{const o=!all.classList.contains('show'); all.classList.toggle('show',o); more.textContent=o?'Hide all projects ↑':'View all 23 projects ↓'; more.setAttribute('aria-expanded',o); if(o) all.scrollIntoView({behavior:'smooth',block:'start'});};
+document.querySelectorAll('.view .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view .chip').forEach(x=>x.classList.toggle('on',x===b)); allEl.className=b.dataset.v;});
+document.querySelectorAll('.filters .chip').forEach(b=>b.onclick=()=>document.querySelectorAll('.filters .chip').forEach(x=>x.classList.toggle('on',x===b)));
+// ---------- services sticky scroll ----------
+const areas=[
+ ['Architecture','Residential · Commercial · Industrial · Hospitality & tourism · Institutional · Education & early childhood · Healthcare',['Functional & technical programming','Sketches & preliminary documents','Plans & specifications','Tender coordination','Site supervision','Regulatory & value analysis','Interior design · Permits']],
+ ['Strategic planning','Opportunity, feasibility and market studies · development strategy',['Urban & territorial diagnosis','Development plan','Action & implementation plan','Comparables research','Socio-demographic study']],
+ ['Territorial development','Land-use planning · Transport & mobility · Real estate development · Tourism & recreation · Environment',['Master plan · Special planning program','Urban design & landscape · PIIA','Mapping & web mapping · Story maps','GIS & spatial databases']]];
+const track=document.getElementById('track'), disc=document.getElementById('disc'), cring=document.getElementById('cring'), intro=document.getElementById('intro');
+const pL=document.getElementById('pL'), pR=document.getElementById('pR'); let cur=-1;
+function setArea(i){ if(i===cur) return; cur=i;
+  [pL,pR].forEach(p=>p.classList.add('hide'));
+  setTimeout(()=>{ if(i<0) return; const a=areas[i];
+    document.getElementById('sTitle').textContent=`0${i+1} — ${a[0]}`; document.getElementById('sLead').textContent=a[1];
+    document.getElementById('sList').innerHTML=a[2].map(x=>'— '+x).join('<br>'); [pL,pR].forEach(p=>p.classList.remove('hide')); },180);
+  document.querySelectorAll('#steps button').forEach((b,k)=>b.classList.toggle('on',k===i));
+}
+function onScroll(){
+  document.getElementById('hdr').classList.toggle('solid',scrollY>40);
+  const r=track.getBoundingClientRect(), total=track.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total)); // 0..1
+  const zoom=Math.min(1,p/0.15);                 // 0–15%: el círculo crece al centro
+  disc.style.setProperty('--s',(0.3+0.7*zoom).toFixed(3));
+  cring.style.opacity=zoom<0.6?1-zoom/0.6:0; intro.style.opacity=1-zoom*1.6;
+  const q=Math.max(0,(p-0.15)/0.75);              // 15–90%: se abre en 3 cuñas
+  const ang=Math.min(360,q*360), idx=p<0.15?-1:Math.min(2,Math.floor(Math.min(0.999,q)*3));
+  const start=Math.max(0,idx)*120;
+  disc.style.setProperty('--prev',(idx<0?0:start)+'deg'); disc.style.setProperty('--a',ang+'deg');
+  disc.dataset.n=idx<0?'':'0'+(idx+1); disc.style.background=idx<0?'transparent':'';
+  setArea(idx);
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i; const total=track.offsetHeight-innerHeight; scrollTo({top:track.getBoundingClientRect().top+scrollY+total*(0.15+0.75*(i+0.5)/3),behavior:'smooth'});});
+// ---------- team ----------
+document.getElementById('team').innerHTML=[['Sonia Batres','Associate architect & urban designer'],['Louis-François Rodrigue','Associate — territorial development & tourism'],['Krystina Tremblay','Architect'],['Anaïs Bourassa-Denis','Architect'],['Gabrielle Tessier','Architect-in-training'],['Lori Leboeuf-Soucy','Architect & urban designer']].map(([n,r])=>`<div><div class="ph">Portrait</div><b>${n}</b><span>${r}</span></div>`).join('');
+// ---------- hero video & clock ----------
+let paused=false; document.querySelector('.hero').addEventListener('click',e=>{ if(e.target.closest('a,.copy')) return; paused=!paused; document.getElementById('vlabel').textContent=paused?'Video paused · click to play':'Full-screen video · click to pause';});
+const clock=document.getElementById('clock'); clock.onclick=()=>{const o=!clock.classList.contains('open'); clock.classList.toggle('open',o); clock.setAttribute('aria-expanded',o);};
+addEventListener('keydown',e=>{ if(e.key==='Escape'){clock.classList.remove('open');clock.setAttribute('aria-expanded',false);} });
+</script>
+</body>
+</html>
