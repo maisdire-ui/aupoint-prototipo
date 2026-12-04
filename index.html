@@ -22,29 +22,49 @@ section{padding:120px var(--pad)}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--pad);transition:background .3s}
-header.solid{background:#fff;border-bottom:1px solid var(--line)}
-.logo{width:132px;height:40px}
+header nav.main,header .lang{transition:opacity .35s,transform .45s var(--ease)}
+header.hide-nav nav.main,header.hide-nav .lang{opacity:0;transform:translateY(-24px);pointer-events:none}
+.logo{width:132px;height:40px;background:#fff!important;overflow:hidden;white-space:nowrap;transition:width .45s var(--ease)}
+.logo .short{display:none}
+header.compact .logo{width:48px}
+header.compact .logo .full{display:none}header.compact .logo .short{display:inline}
+.tz-btn{transition:width .45s var(--ease),height .45s var(--ease)}
+.tz.small:not(.open) .tz-btn{inset:auto 0 0 auto;width:72px;height:72px}
+.tz.small:not(.open) .tz-btn b{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 nav.main{display:flex;gap:32px;background:#fff;padding:16px 24px}
 nav.main a{font-size:15px;font-weight:500;text-decoration:none}
 .lang{justify-self:end;display:flex;gap:12px;font-size:15px;font-weight:500}.lang span{color:var(--tx2)}
 
 /* hero */
 .hero{height:100vh;position:relative;padding:0;background:var(--ph);cursor:pointer}
-.hero .copy{position:absolute;left:var(--pad);top:170px;cursor:auto}
+.hero .copy{position:absolute;left:var(--pad);bottom:64px;cursor:auto}
 .hero h1{font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.02em}
 .hero .ctas{display:flex;gap:24px;align-items:center;margin-top:28px;font-size:15px;font-weight:500}
 .hero .vlabel{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:14px;font-weight:500;color:var(--tx2)}
 
-/* clock */
-.clock{position:fixed;right:var(--pad);bottom:32px;z-index:30;width:120px;height:120px;border-radius:50%;background:#fff;border:1.5px solid var(--tx);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;transition:width .6s var(--ease),height .6s var(--ease)}
-.clock .rings{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .3s}
-.clock.open{width:440px;height:440px}
-.clock.open .rings{opacity:1;transition-delay:.25s}
-.clock.open .mini{opacity:0}
-.rings .seg{position:absolute;inset:60px;border-radius:50%;background:conic-gradient(from -12deg,var(--tx) 0 52deg,transparent 52deg 54deg,var(--ph) 54deg 106deg,transparent 0 108deg,var(--ph) 0 160deg,transparent 0 162deg,var(--ph) 0 214deg,transparent 0 216deg,var(--ph) 0 268deg,transparent 0);-webkit-mask:radial-gradient(circle,transparent 46%,#000 46.5%);mask:radial-gradient(circle,transparent 46%,#000 46.5%)}
-.rings .c{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:500}
-.rings .c small{display:block;font-size:12px;color:var(--tx2);font-weight:400}
-.rings .lbl{position:absolute;font-size:12px;font-weight:500;color:var(--tx2)}
+/* clock (time-zone menu) */
+.tz{position:fixed;right:var(--pad);bottom:40px;z-index:30;width:120px;height:120px}
+.tz-btn{position:absolute;inset:0;border-radius:50%;background:#fff;border:1.5px solid var(--tx);font-size:13px;display:flex;gap:4px;align-items:center;justify-content:center;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tz-btn b{font-weight:600}.tz-btn span{color:var(--tx2)}
+.tz-ring{position:absolute;width:184px;height:184px;right:-32px;bottom:-32px;z-index:2;opacity:0;transform:scale(.6) rotate(-40deg);transition:opacity .3s,transform .6s var(--ease);pointer-events:none}
+.tz.open .tz-ring{opacity:1;transform:none;pointer-events:auto}
+.tz-ring .band{fill:none;stroke:var(--ph2);stroke-width:32}
+.tz-ring text{font-size:8.5px;font-weight:600;letter-spacing:.06em;fill:var(--tx);cursor:pointer}
+.tz-ring text:hover{fill:#000;text-decoration:underline}
+.tz-card{position:absolute;right:70px;bottom:96px;width:380px;background:#fff;border:1px solid var(--line);z-index:1;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .5s var(--ease)}
+.tz.open .tz-card{opacity:1;transform:none;pointer-events:auto}
+.tz-media{height:186px;background:var(--mid);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:19px;transition:opacity .2s}
+.tz-time{font-size:34px;font-weight:500;line-height:38px}
+.tz-zone{margin-bottom:10px;opacity:.9}
+.tz-mail{text-decoration:underline}
+.tz-latest{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 12px;align-items:center;font-size:13px;line-height:19px;transition:opacity .2s}
+.tz-latest .ph{height:110px}
+.tz-latest b{display:block;font-size:16px;font-weight:500;margin-bottom:2px}
+.tz-latest span{color:var(--tx2)}
+.tz-latest a{display:inline-block;margin-top:8px;font-weight:500;text-decoration:none}
+.fade{opacity:0}
 
 /* featured work */
 .fw-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
@@ -122,7 +142,7 @@ footer .tag{color:#999}
 <body>
 
 <header id="hdr">
-  <div class="logo ph">AUpoint logo</div>
+  <a class="logo ph" href="#top" aria-label="AUpoint — back to top"><span class="full">AUpoint logo</span><span class="short">AU</span></a>
   <nav class="main"><a href="#work">projects</a><a href="#services">services</a><a href="#studio">studio</a><a href="#careers">careers</a><a href="#contact">contact</a></nav>
   <div class="lang">EN <span>ES</span> <span>FR</span></div>
 </header>
@@ -135,18 +155,26 @@ footer .tag{color:#999}
   <div class="vlabel" id="vlabel">Full-screen video · click to pause</div>
 </section>
 
-<button class="clock" id="clock" aria-expanded="false" aria-label="Offices and local time">
-  <span class="mini">QUÉBEC<br>17:25</span>
-  <span class="rings" aria-hidden="true">
-    <span class="seg"></span>
-    <span class="c"><span>Québec<small>17:25 · EST</small><small style="margin-top:8px;text-decoration:underline">Latest: CPE La Bougeotte</small></span></span>
-    <span class="lbl" style="left:205px;top:30px;color:#1e1e1e">01 Québec</span>
-    <span class="lbl" style="right:20px;top:150px">02 Montréal</span>
-    <span class="lbl" style="right:24px;bottom:110px">03 Vallée-Jonction</span>
-    <span class="lbl" style="left:190px;bottom:22px">04 Bogotá</span>
-    <span class="lbl" style="left:20px;bottom:120px">05 San Salvador</span>
-  </span>
-</button>
+<div class="tz" id="tz">
+  <div class="tz-card" id="tzCard">
+    <div class="tz-media" id="tzMedia">
+      <div class="tz-time" id="tzTime">15:50</div>
+      <div class="tz-zone" id="tzZone">EST · UTC−5</div>
+      <div id="tzAddr">200-295, boul. Charest Est<br>Québec (QC) G1K 3H1</div>
+      <div class="tz-mail" id="tzMail">info@aupoint.ca</div>
+    </div>
+    <div class="tz-latest" id="tzLatest">
+      <div class="ph">Photo</div>
+      <div><b id="tzProj">CPE La Bougeotte</b><span id="tzMeta">Early childhood · Montcalm, Québec</span><br><a href="#work" id="tzLink">View project →</a></div>
+    </div>
+  </div>
+  <svg class="tz-ring" id="tzRing" viewBox="0 0 184 184" aria-label="Other offices">
+    <defs><path id="tzPath" d="M92,92 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <circle class="band" cx="92" cy="92" r="74"/>
+    <g id="tzCities"></g>
+  </svg>
+  <button class="tz-btn" id="clock" aria-expanded="false" aria-controls="tzCard" aria-label="Offices and local time"><b id="tzCity">Québec</b><span id="tzBtnTime">15:50</span></button>
+</div>
 
 <!-- FEATURED WORK -->
 <section id="work">
@@ -231,6 +259,7 @@ footer .tag{color:#999}
   <div>Privacy policy<br>© 2026 AUpoint<br>EN · ES · FR</div>
 </footer>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // ---------- data (sitio actual de AUpoint) ----------
 const projects=[
@@ -279,7 +308,6 @@ function setArea(i){ if(i===cur) return; cur=i;
   document.querySelectorAll('#steps button').forEach((b,k)=>b.classList.toggle('on',k===i));
 }
 function onScroll(){
-  document.getElementById('hdr').classList.toggle('solid',scrollY>40);
   const r=track.getBoundingClientRect(), total=track.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total)); // 0..1
   const zoom=Math.min(1,p/0.15);                 // 0–15%: el círculo crece al centro
@@ -298,8 +326,49 @@ document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{const i=+b.
 document.getElementById('team').innerHTML=[['Sonia Batres','Associate architect & urban designer'],['Louis-François Rodrigue','Associate — territorial development & tourism'],['Krystina Tremblay','Architect'],['Anaïs Bourassa-Denis','Architect'],['Gabrielle Tessier','Architect-in-training'],['Lori Leboeuf-Soucy','Architect & urban designer']].map(([n,r])=>`<div><div class="ph">Portrait</div><b>${n}</b><span>${r}</span></div>`).join('');
 // ---------- hero video & clock ----------
 let paused=false; document.querySelector('.hero').addEventListener('click',e=>{ if(e.target.closest('a,.copy')) return; paused=!paused; document.getElementById('vlabel').textContent=paused?'Video paused · click to play':'Full-screen video · click to pause';});
-const clock=document.getElementById('clock'); clock.onclick=()=>{const o=!clock.classList.contains('open'); clock.classList.toggle('open',o); clock.setAttribute('aria-expanded',o);};
-addEventListener('keydown',e=>{ if(e.key==='Escape'){clock.classList.remove('open');clock.setAttribute('aria-expanded',false);} });
+// time-zone menu: click the circle to open; click a city on the ring to switch
+const offices=[
+ {city:'Québec',tz:'America/Toronto',addr:'200-295, boul. Charest Est<br>Québec (QC) G1K 3H1',mail:'info@aupoint.ca',proj:'CPE La Bougeotte',meta:'Early childhood · Montcalm, Québec'},
+ {city:'Montréal',tz:'America/Toronto',addr:'109-2727, rue Saint-Patrick<br>Montréal (QC) H3K 0A8',mail:'info@aupoint.ca',proj:'Project name',meta:'Category · Montréal'},
+ {city:'Vallée-Jonction',tz:'America/Toronto',addr:'268, rue d’Assise<br>Vallée-Jonction (QC) G0S 3J0',mail:'info@aupoint.ca',proj:'Project name',meta:'Category · Vallée-Jonction'},
+ {city:'Bogotá',tz:'America/Bogota',addr:'Office details to be confirmed',mail:'info@aupoint.ca',proj:'Coming soon',meta:'First projects in Colombia'},
+ {city:'San Salvador',tz:'America/El_Salvador',addr:'Office details to be confirmed',mail:'info@aupoint.ca',proj:'Coming soon',meta:'First projects in El Salvador'}];
+const tzEl=document.getElementById('tz'), clock=document.getElementById('clock');
+const hm=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date());
+const zn=tz=>new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value;
+const off=tz=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'longOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value; return p.replace('GMT','UTC').replace('-','−');};
+const userTz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+let tzCur=Math.max(0,offices.findIndex(o=>o.tz===userTz&&o.city!=='Montréal'&&o.city!=='Vallée-Jonction'));
+function renderTz(animate){
+  const o=offices[tzCur];
+  const set=()=>{
+    document.getElementById('tzCity').textContent=o.city; document.getElementById('tzBtnTime').textContent=hm(o.tz);
+    document.getElementById('tzTime').textContent=hm(o.tz); document.getElementById('tzZone').textContent=zn(o.tz)+' · '+off(o.tz);
+    document.getElementById('tzAddr').innerHTML=o.addr; document.getElementById('tzMail').textContent=o.mail;
+    document.getElementById('tzProj').textContent=o.proj; document.getElementById('tzMeta').textContent=o.meta;
+    document.getElementById('tzLink').style.display=o.proj==='Coming soon'?'none':'';
+    const others=offices.map((x,i)=>i).filter(i=>i!==tzCur), n=others.length;
+    document.getElementById('tzCities').innerHTML=others.map((i,k)=>`<text data-i="${i}" tabindex="0" role="button" aria-label="Show ${offices[i].city}"><textPath href="#tzPath" startOffset="${(k/n*100).toFixed(1)}%">${offices[i].city.toUpperCase()} ${hm(offices[i].tz)}</textPath></text>`).join('');
+    document.querySelectorAll('#tzCities text').forEach(t=>{const go=e=>{e.stopPropagation(); tzCur=+t.dataset.i; renderTz(true);}; t.addEventListener('click',go); t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e);});});
+    // spread the city labels evenly around the ring, by their real length
+    const path=document.getElementById('tzPath'), C=path.getTotalLength(), ts=[...document.querySelectorAll('#tzCities text')];
+    const lens=ts.map(t=>t.getComputedTextLength()), gap=Math.max(4,(C-lens.reduce((a,b)=>a+b,0))/ts.length); let acc=0;
+    ts.forEach((t,k)=>{t.querySelector('textPath').setAttribute('startOffset',acc); acc+=lens[k]+gap;});
+    ['tzMedia','tzLatest'].forEach(id=>document.getElementById(id).classList.remove('fade'));
+  };
+  if(animate){['tzMedia','tzLatest'].forEach(id=>document.getElementById(id).classList.add('fade')); setTimeout(set,180);} else set();
+}
+renderTz(false); setInterval(()=>renderTz(false),30000);
+const setOpen=o=>{tzEl.classList.toggle('open',o); clock.setAttribute('aria-expanded',o);};
+clock.onclick=e=>{e.stopPropagation(); setOpen(!tzEl.classList.contains('open'));};
+document.addEventListener('click',e=>{ if(tzEl.classList.contains('open')&&!tzEl.contains(e.target)) setOpen(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') setOpen(false); });
+// header + clock on scroll: hide nav going down, show going up; logo → AU; clock → time only
+(()=>{const hdr=document.getElementById('hdr'); let last=scrollY;
+ const onS=()=>{const y=scrollY, down=y>last; hdr.classList.toggle('compact',y>120); hdr.classList.toggle('hide-nav',y>120&&down); tzEl.classList.toggle('small',y>120); last=y;};
+ addEventListener('scroll',onS,{passive:true}); onS();})();
+// smooth scroll (respects reduced motion)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches && window.Lenis){const lenis=new Lenis({lerp:.09,anchors:true}); document.documentElement.style.scrollBehavior='auto'; const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)}; requestAnimationFrame(raf);}
 </script>
 </body>
 </html>
